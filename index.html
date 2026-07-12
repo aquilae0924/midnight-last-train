@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="《零点后的末班车》——一款多结局中文文字冒险游戏。">
+  <title>零点后的末班车</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="signal"></span> NIGHT LINE / 00:17</div>
+      <div class="controls">
+        <button id="soundBtn" class="icon-btn" aria-label="切换音效">声音：开</button>
+        <button id="resetBtn" class="icon-btn">重新开始</button>
+      </div>
+    </header>
+
+    <section class="status" aria-label="游戏状态">
+      <div><span>清醒度</span><div class="meter"><i id="sanityBar"></i></div></div>
+      <div><span>已获线索</span><strong id="clueCount">0 / 4</strong></div>
+      <div><span>当前车厢</span><strong id="location">7</strong></div>
+    </section>
+
+    <section class="story-card">
+      <div class="chapter" id="chapter">序章 · 无人列车</div>
+      <h1 id="title">零点后的末班车</h1>
+      <div id="story" class="story" aria-live="polite"></div>
+      <div id="choices" class="choices"></div>
+    </section>
+
+    <aside class="inventory">
+      <span class="inventory-title">口袋里的东西</span>
+      <div id="items" class="items"><span class="empty">什么也没有</span></div>
+    </aside>
+
+    <footer>有些列车驶向终点，有些列车驶向被遗忘的事。</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>

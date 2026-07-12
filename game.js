@@ -1,0 +1,31 @@
+const scenes = {
+  start:{chapter:'序章 · 无人列车',title:'零点后的末班车',text:['你在摇晃中醒来。车窗外没有隧道，只有一片倒退的星空。','电子屏反复闪烁：<em>「终点站：遗忘。」</em>','第七节车厢里只有你，以及对面座位上一台正在响的红色电话。'],choices:[['接起电话','phone'],['检查自己的口袋','pocket'],['走向第六节车厢','car6']]},
+  pocket:{chapter:'第一章 · 身份残片',title:'一张无名车票',text:['口袋里有一张旧车票。乘客姓名被水浸掉了，只剩日期：<strong>7月12日</strong>。','背面有人用你的笔迹写着：<em>“别相信广播。记住她唱的歌。”</em>'],gain:'旧车票',clue:'ticket',choices:[['接起红色电话','phone'],['前往第六节车厢','car6']]},
+  phone:{chapter:'第一章 · 来电',title:'请不要挂断',text:['听筒里先是一阵雨声。随后，一个女孩轻轻问：“你还记得答应过我什么吗？”','你想不起她是谁。电话线却从听筒延伸出去，没入车厢地板。'],choices:[['诚实地说“不记得”','honest'],['回答“我会回去”','promise'],['挂断电话，追踪电话线','wire']]},
+  honest:{chapter:'第一章 · 来电',title:'诚实的代价',text:['女孩沉默了几秒：“至少这一次，你没有骗我。”','她哼起四个音符。你的头突然剧痛，眼前掠过一把黄色雨伞。'],gain:'四音符旋律',clue:'song',sanity:-8,choices:[['追踪电话线','wire'],['去第六节车厢寻找雨伞','car6']]},
+  promise:{chapter:'第一章 · 来电',title:'熟悉的谎言',text:['“你上一次也是这么说的。”电话被挂断。','广播随即响起：<em>“乘客林默，请留在原位。”</em>——你终于知道了自己的名字。'],gain:'名字：林默',clue:'name',sanity:-15,choices:[['服从广播，坐下等待','wait'],['追踪电话线','wire'],['前往第六节车厢','car6']]},
+  wire:{chapter:'第二章 · 车厢之间',title:'地板下的线',text:['电话线在车厢连接处钻进一扇维护门。门上画着一个歪斜的太阳。','你小时候也总画这样的太阳——但旁边似乎还应该站着另一个人。'],choices:[['用力拉开维护门','maintenance'],['先去第六节车厢','car6']]},
+  car6:{chapter:'第二章 · 雨不停',title:'第六节车厢',text:['推开门，雨从车厢天花板落下。每个座位上都放着一把黄色雨伞。','一个没有脸的检票员向你伸手：“票，或者记忆。”'],choices:[['出示旧车票','conductor',()=>has('旧车票')],['交出一段记忆','memory'],['撑起黄色雨伞逃跑','umbrella']]},
+  conductor:{chapter:'第二章 · 检票',title:'只验活人的票',text:['检票员在车票上打了一个孔。“这是返程票。但返程只能带一个人。”','他将一枚冰冷的钥匙塞进你掌心。'],gain:'维护门钥匙',clue:'return',choices:[['返回维护门','maintenance'],['继续前往第五节车厢','car5']]},
+  memory:{chapter:'第二章 · 检票',title:'被取走的夏天',text:['检票员从你额头抽出一缕金色的光。你忘记了某个夏天的气味。','作为交换，他允许你通过。但你确信自己失去了非常重要的东西。'],sanity:-25,choices:[['前往第五节车厢','car5'],['抢走一把雨伞返回','umbrella']]},
+  umbrella:{chapter:'第二章 · 雨不停',title:'伞下的录音',text:['雨伞内侧藏着一支旧录音笔。按下播放，女孩的声音传来：','<em>“哥，如果你听到这个，说明事故不是你的错。请醒过来。”</em>'],gain:'妹妹的录音',clue:'sister',sanity:-10,choices:[['带着录音去维护门','maintenance'],['继续前往第五节车厢','car5']]},
+  maintenance:{chapter:'第三章 · 真相',title:'藏在列车腹中的房间',text:['门后不是机器，而是一间医院病房。病床上的你戴着呼吸机，床边女孩握着你的手。','监护仪的导线与红色电话线连在一起。广播厉声催促：<em>“关上门。继续睡。”</em>'],choices:[['沿电话线走进病房','wake'],['关上门，寻找列车司机','driver'],['呼唤女孩的名字','callname',()=>clues.size>=3]]},
+  car5:{chapter:'第三章 · 乘客',title:'所有座位都是你',text:['第五节车厢坐满了不同年龄的你。七岁的你指向车头：“司机偷走了事故之后的十分钟。”','年老的你则说：“真相不一定比遗忘仁慈。”'],gain:'丢失的十分钟',clue:'minutes',choices:[['去驾驶室夺回记忆','driver'],['返回维护门','maintenance']]},
+  wait:{chapter:'终章 · 循环',title:'下一班仍是末班',text:['你坐回原位。红色电话停止了响动。','列车驶过终点站，又回到第七节车厢。电子屏显示：<strong>00:17</strong>。','你感觉自己似乎忘了什么。'],ending:'结局 Ⅰ：留在遗忘里',choices:[['再来一次','__reset']]},
+  driver:{chapter:'终章 · 驾驶室',title:'无人驾驶',text:['驾驶室里没有司机，只有一面镜子。镜中的你浑身湿透，怀里抱着受伤的妹妹。','事故那晚，是她推开了站在轨道上的你。昏迷的人是你，没能醒来的人是她。','列车询问：<em>“要用谁的记忆作为返程燃料？”</em>'],choices:[['烧掉关于妹妹的全部记忆，独自醒来','forget'],['拒绝交易，让列车停下','stop'],['使用返程票，带她一起走','together',()=>clues.size>=4]]},
+  wake:{chapter:'终章 · 醒来',title:'把疼痛带回人间',text:['你抓住电话线。车厢像纸一样被撕开，消毒水的气味涌来。','你在病床上睁开眼，床边只有一把褪色的黄色雨伞。','你不记得女孩的名字，却知道自己必须用余生记住她存在过。'],ending:'结局 Ⅱ：一个人的清晨',choices:[['重新踏上列车','__reset']]},
+  callname:{chapter:'终章 · 名字',title:'“小满。”',text:['名字脱口而出。病房里的女孩抬起头，列车所有灯同时熄灭。','“哥，你终于想起来了。”','你明白她并非在等待被拯救，只是在等你告别。'],ending:'结局 Ⅲ：好好告别',choices:[['走进清晨','goodbye']]},
+  goodbye:{chapter:'尾声',title:'雨停之后',text:['清晨六点，你从长梦中醒来。窗外恰好雨停。','桌上放着一张被打孔的旧车票。背面多了一行字：<em>“这一次，替我好好活着。”</em>'],ending:'真结局：雨停之后',choices:[['收藏这个故事，再玩一次','__reset']]},
+  forget:{chapter:'尾声',title:'没有名字的晴天',text:['你醒来了，身体康复得很好。','只是每逢下雨，你都会下意识买两把黄色雨伞，却不知道另一把要给谁。'],ending:'结局 Ⅳ：遗忘的代价',choices:[['再来一次','__reset']]},
+  stop:{chapter:'尾声',title:'终点之前',text:['你拉下紧急制动。列车停在星空中央，车门全部打开。','你与妹妹坐在门边，聊起那些再也无法兑现的约定。时间不再向前。'],ending:'结局 Ⅴ：永恒的十分钟',choices:[['让时间重新流动','__reset']]},
+  together:{chapter:'隐藏终章',title:'两张返程票',text:['你将车票从中间撕开，一半放进她的手心。检票员说这不符合规则。','“那就补票。”妹妹笑着，把录音笔丢进燃烧室。','病房里，两台监护仪先后发出有力的心跳声。'],ending:'隐藏结局：末班车有两位乘客',choices:[['带着奇迹重新开始','__reset']]}
+};
+
+let sanity=100,inventory=new Set(),clues=new Set(),sound=true,current='start';
+const $=id=>document.getElementById(id), has=x=>inventory.has(x);
+function tone(freq=420){if(!sound)return;const A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.035,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.16);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.17)}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function render(id){if(id==='__reset')return reset();current=id;const s=scenes[id];if(s.sanity){sanity=Math.max(0,sanity+s.sanity)}if(s.gain&&!inventory.has(s.gain)){inventory.add(s.gain);toast('获得：'+s.gain)}if(s.clue)clues.add(s.clue);$('chapter').textContent=s.chapter;$('title').textContent=s.title;$('story').innerHTML=s.text.map(x=>`<p>${x}</p>`).join('');$('choices').innerHTML='';s.choices.forEach(([label,next,condition])=>{const b=document.createElement('button');b.className='choice';b.textContent=label;if(condition&&!condition()){b.disabled=true;b.title='你掌握的线索还不够';}b.onclick=()=>{tone(330);render(next)};$('choices').appendChild(b)});$('sanityBar').style.width=sanity+'%';$('clueCount').textContent=`${clues.size} / 4`;$('location').textContent=id.includes('car')?id.slice(3):(s.ending?'—':'7');$('items').innerHTML=inventory.size?[...inventory].map(x=>`<span class="item">${x}</span>`).join(''):'<span class="empty">什么也没有</span>';localStorage.setItem('nightLineSave',JSON.stringify({sanity,inventory:[...inventory],clues:[...clues],current}));if(s.ending){$('chapter').textContent=s.ending;tone(520)}}
+function reset(){sanity=100;inventory.clear();clues.clear();localStorage.removeItem('nightLineSave');render('start');toast('列车再次进站')}
+$('resetBtn').onclick=()=>{if(confirm('要忘记本次旅程，重新开始吗？'))reset()};$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='声音：'+(sound?'开':'关');if(sound)tone(480)};
+try{const save=JSON.parse(localStorage.getItem('nightLineSave'));if(save&&scenes[save.current]){sanity=save.sanity;inventory=new Set(save.inventory);clues=new Set(save.clues);render(save.current);toast('已读取上次旅程')}else render('start')}catch{render('start')}
